@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Календар записів</h2>
+
+<div id="calendar"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var calendarEl = docujment.getElementById('calendar');
+
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMouth',
+
+            dateClick: function(info) {
+                window.location.href = "/book/&date=" + info.dateStr;
+            },
+
+            events: '/events/'
+        });
+
+        calendar.render();
+    });
+</script>
+{% endblock %}

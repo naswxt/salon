@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+<h1>Салон краси</h1>
+
+{% if user.is_authenticated %}
+    <p>Привіт, {{ user.username }} </p>
+    <a href="/profile/">Мій кабінет</a><br>
+    <a href="/book/">Записатися</a><br>
+    <a href="/accounts/logout/">Вийти</a>
+{% else %}
+    <a href="/accounts/login/">Увійти</a><br>
+    <a href="/register/">Реєстрація</a>
+{% endif %}
+
+{% block content %}
+<h1>Салон краси</h1>
+
+<a class="btn btn-primary" href="/book/">Записатися</a>
+{% endblock %}
+
+<a class="btn btn-warning" href="/calendar/">Календар</a>
+

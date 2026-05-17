@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Запис</h2>
+
+<form method="post" class="card p-3">
+    {% csrf_token %}
+
+    {{ form.master.label }} {{form.master }}
+    {{ form.service.label }} {{form.service }}
+
+    <br>
+    <label>Дата:</label>
+    {{ form.date }}
+
+    <br><br>
+    <label>Час:</label>
+    {{ form.time }}
+
+    <br><br>
+    <button class="btn btn-success">Записатися</button>
+</form>
+{% endblock %}

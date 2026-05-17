@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+        <title>Салон краси</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark p-3">
+    <div class="container">
+        <a class="navbar-brand" href="/">Салон</a>
+
+        <div>
+            {% if user.is_authenicated %}
+                <a class="btn btn-light" href="/profile/">Кабінет</a>
+                <a class="btn btn-danger" href="/accounts/logout/">Вийти</a>
+            {% else %}
+                <a class="btn btn-success" href="/accounts/login">Вхід</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+</body>
+</html>

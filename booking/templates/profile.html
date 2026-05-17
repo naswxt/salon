@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Мій кабінет</h2>
+
+{% for a in appointments %}
+<div class="card p-3 mb-2">
+    {{ a.date }} - {{ a.time }} - {{ a.master }} - ({{ a.service }})
+</div>
+{% empty %}
+<p>Немає записів</p>
+{% endfor %}
+{% endblock %}
